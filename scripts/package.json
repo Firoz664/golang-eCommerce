@@ -1,0 +1,33 @@
+{
+  "name": "golang-ecomm-scripts",
+  "version": "1.0.0",
+  "description": "Utility scripts for Golang E-commerce API",
+  "main": "insert-users.js",
+  "scripts": {
+    "insert-users": "node insert-users.js",
+    "insert-users-100k": "node insert-users.js --users 100000",
+    "insert-users-10k": "node insert-users.js --users 10000",
+    "insert-users-1k": "node insert-users.js --users 1000",
+    "insert-users-fast": "node insert-users.js --users 100000 --batch 2000 --concurrency 20",
+    "help": "node insert-users.js --help"
+  },
+  "keywords": [
+    "mongodb",
+    "bulk-insert",
+    "data-generation",
+    "testing",
+    "performance"
+  ],
+  "author": "E-commerce Team",
+  "license": "MIT",
+  "dependencies": {
+    "mongodb": "^6.0.0",
+    "bcrypt": "^5.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

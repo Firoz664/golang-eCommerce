@@ -1,0 +1,134 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ecomm-app
+  namespace: ecomm
+  labels:
+    app: ecomm-app
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ecomm-app
+  template:
+    metadata:
+      labels:
+        app: ecomm-app
+    spec:
+      containers:
+      - name: ecomm-app
+        image: golang-ecomm:latest
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        - name: PORT
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: PORT
+        - name: HOST
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: HOST
+        - name: ENV
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: ENV
+        - name: MONGO_URI
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: MONGO_URI
+        - name: MONGO_DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: MONGO_DB_NAME
+        - name: REDIS_URL
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: REDIS_URL
+        - name: REDIS_DB
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: REDIS_DB
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: ecomm-secrets
+              key: JWT_SECRET
+        - name: JWT_REFRESH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: ecomm-secrets
+              key: JWT_REFRESH_SECRET
+        - name: JWT_ACCESS_EXPIRY
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: JWT_ACCESS_EXPIRY
+        - name: JWT_REFRESH_EXPIRY
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: JWT_REFRESH_EXPIRY
+        - name: BCRYPT_COST
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: BCRYPT_COST
+        - name: RATE_LIMIT_REQUESTS
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: RATE_LIMIT_REQUESTS
+        - name: RATE_LIMIT_WINDOW
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: RATE_LIMIT_WINDOW
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: LOG_LEVEL
+        - name: LOG_FORMAT
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: LOG_FORMAT
+        - name: OTEL_SERVICE_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: ecomm-config
+              key: OTEL_SERVICE_NAME
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 5
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1001
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+      restartPolicy: Always

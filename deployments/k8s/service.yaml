@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecomm-app-service
+  namespace: ecomm
+  labels:
+    app: ecomm-app
+spec:
+  selector:
+    app: ecomm-app
+  ports:
+  - name: http
+    port: 80
+    targetPort: 8080
+    protocol: TCP
+  type: ClusterIP
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ecomm-app-loadbalancer
+  namespace: ecomm
+  labels:
+    app: ecomm-app
+spec:
+  selector:
+    app: ecomm-app
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+    protocol: TCP
+  type: LoadBalancer

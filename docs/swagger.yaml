@@ -1,0 +1,2287 @@
+basePath: /api/v1
+definitions:
+  golang-ecomm_internal_models.AddToCartRequest:
+    properties:
+      productId:
+        type: string
+      quantity:
+        minimum: 1
+        type: integer
+    required:
+    - productId
+    - quantity
+    type: object
+  golang-ecomm_internal_models.AutocompleteResponse:
+    properties:
+      suggestions:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.AutocompleteSuggestion'
+        type: array
+      timeTaken:
+        type: integer
+    type: object
+  golang-ecomm_internal_models.AutocompleteSuggestion:
+    properties:
+      category:
+        type: string
+      count:
+        type: integer
+      score:
+        type: number
+      text:
+        type: string
+    type: object
+  golang-ecomm_internal_models.CartItem:
+    properties:
+      addedAt:
+        type: string
+      price:
+        type: number
+      product:
+        $ref: '#/definitions/golang-ecomm_internal_models.Product'
+      productId:
+        type: string
+      quantity:
+        minimum: 1
+        type: integer
+      subTotal:
+        type: number
+    required:
+    - price
+    - productId
+    - quantity
+    type: object
+  golang-ecomm_internal_models.CartResponse:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: string
+      itemCount:
+        type: integer
+      items:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.CartItem'
+        type: array
+      total:
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  golang-ecomm_internal_models.CreateOrderRequest:
+    properties:
+      notes:
+        type: string
+      paymentMethod:
+        $ref: '#/definitions/golang-ecomm_internal_models.PaymentMethod'
+      shippingAddress:
+        $ref: '#/definitions/golang-ecomm_internal_models.ShippingAddress'
+    required:
+    - paymentMethod
+    - shippingAddress
+    type: object
+  golang-ecomm_internal_models.CreateProductRequest:
+    properties:
+      brand:
+        type: string
+      category:
+        type: string
+      description:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      name:
+        type: string
+      price:
+        type: number
+      sku:
+        type: string
+      stock:
+        minimum: 0
+        type: integer
+      tags:
+        items:
+          type: string
+        type: array
+    required:
+    - brand
+    - category
+    - description
+    - name
+    - price
+    - sku
+    - stock
+    type: object
+  golang-ecomm_internal_models.CreateUserRequest:
+    properties:
+      email:
+        type: string
+      firstName:
+        type: string
+      lastName:
+        type: string
+      password:
+        minLength: 8
+        type: string
+      phone:
+        type: string
+    required:
+    - email
+    - firstName
+    - lastName
+    - password
+    type: object
+  golang-ecomm_internal_models.ErrorResponse:
+    properties:
+      details:
+        additionalProperties: true
+        type: object
+      error:
+        type: string
+      message:
+        type: string
+    type: object
+  golang-ecomm_internal_models.FacetItem:
+    properties:
+      count:
+        type: integer
+      value:
+        type: string
+    type: object
+  golang-ecomm_internal_models.ForgotPasswordRequest:
+    properties:
+      email:
+        type: string
+    required:
+    - email
+    type: object
+  golang-ecomm_internal_models.LoginRequest:
+    properties:
+      email:
+        type: string
+      password:
+        type: string
+    required:
+    - email
+    - password
+    type: object
+  golang-ecomm_internal_models.LoginResponse:
+    properties:
+      accessToken:
+        type: string
+      refreshToken:
+        type: string
+      user:
+        $ref: '#/definitions/golang-ecomm_internal_models.UserResponse'
+    type: object
+  golang-ecomm_internal_models.OTPType:
+    enum:
+    - email_verification
+    - password_reset
+    - two_factor
+    type: string
+    x-enum-varnames:
+    - OTPTypeEmailVerification
+    - OTPTypePasswordReset
+    - OTPTypeTwoFactor
+  golang-ecomm_internal_models.Order:
+    properties:
+      cancelledAt:
+        type: string
+      createdAt:
+        type: string
+      deliveredAt:
+        type: string
+      discountAmount:
+        type: number
+      id:
+        type: string
+      items:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.OrderItem'
+        minItems: 1
+        type: array
+      notes:
+        type: string
+      orderNumber:
+        type: string
+      paymentInfo:
+        $ref: '#/definitions/golang-ecomm_internal_models.PaymentInfo'
+      shippedAt:
+        type: string
+      shippingAddress:
+        $ref: '#/definitions/golang-ecomm_internal_models.ShippingAddress'
+      shippingCost:
+        type: number
+      status:
+        $ref: '#/definitions/golang-ecomm_internal_models.OrderStatus'
+      statusHistory:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.OrderStatusHistory'
+        type: array
+      subTotal:
+        type: number
+      taxAmount:
+        type: number
+      total:
+        type: number
+      updatedAt:
+        type: string
+      user:
+        $ref: '#/definitions/golang-ecomm_internal_models.User'
+      userId:
+        type: string
+    required:
+    - items
+    - orderNumber
+    - shippingAddress
+    - userId
+    type: object
+  golang-ecomm_internal_models.OrderItem:
+    properties:
+      price:
+        type: number
+      product:
+        $ref: '#/definitions/golang-ecomm_internal_models.Product'
+      productId:
+        type: string
+      productName:
+        type: string
+      productSku:
+        type: string
+      quantity:
+        minimum: 1
+        type: integer
+      subTotal:
+        type: number
+    required:
+    - price
+    - productId
+    - quantity
+    type: object
+  golang-ecomm_internal_models.OrderListResponse:
+    properties:
+      orders:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.OrderResponse'
+        type: array
+      pagination:
+        $ref: '#/definitions/golang-ecomm_internal_models.PaginationResponse'
+    type: object
+  golang-ecomm_internal_models.OrderResponse:
+    properties:
+      cancelledAt:
+        type: string
+      createdAt:
+        type: string
+      deliveredAt:
+        type: string
+      discountAmount:
+        type: number
+      id:
+        type: string
+      items:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.OrderItem'
+        type: array
+      notes:
+        type: string
+      orderNumber:
+        type: string
+      paymentInfo:
+        $ref: '#/definitions/golang-ecomm_internal_models.PaymentInfo'
+      shippedAt:
+        type: string
+      shippingAddress:
+        $ref: '#/definitions/golang-ecomm_internal_models.ShippingAddress'
+      shippingCost:
+        type: number
+      status:
+        $ref: '#/definitions/golang-ecomm_internal_models.OrderStatus'
+      statusHistory:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.OrderStatusHistory'
+        type: array
+      subTotal:
+        type: number
+      taxAmount:
+        type: number
+      total:
+        type: number
+      updatedAt:
+        type: string
+    type: object
+  golang-ecomm_internal_models.OrderStatus:
+    enum:
+    - pending
+    - confirmed
+    - processing
+    - shipped
+    - delivered
+    - cancelled
+    - refunded
+    type: string
+    x-enum-varnames:
+    - OrderStatusPending
+    - OrderStatusConfirmed
+    - OrderStatusProcessing
+    - OrderStatusShipped
+    - OrderStatusDelivered
+    - OrderStatusCancelled
+    - OrderStatusRefunded
+  golang-ecomm_internal_models.OrderStatusHistory:
+    properties:
+      changedBy:
+        type: string
+      comment:
+        type: string
+      createdAt:
+        type: string
+      status:
+        $ref: '#/definitions/golang-ecomm_internal_models.OrderStatus'
+    type: object
+  golang-ecomm_internal_models.PaginationResponse:
+    properties:
+      hasNext:
+        type: boolean
+      hasPrev:
+        type: boolean
+      limit:
+        type: integer
+      page:
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  golang-ecomm_internal_models.PaymentInfo:
+    properties:
+      failureReason:
+        type: string
+      method:
+        $ref: '#/definitions/golang-ecomm_internal_models.PaymentMethod'
+      paymentGateway:
+        type: string
+      processedAt:
+        type: string
+      status:
+        $ref: '#/definitions/golang-ecomm_internal_models.PaymentStatus'
+      transactionId:
+        type: string
+    required:
+    - method
+    type: object
+  golang-ecomm_internal_models.PaymentMethod:
+    enum:
+    - card
+    - paypal
+    - cash
+    - stripe
+    type: string
+    x-enum-varnames:
+    - PaymentMethodCard
+    - PaymentMethodPaypal
+    - PaymentMethodCash
+    - PaymentMethodStripe
+  golang-ecomm_internal_models.PaymentStatus:
+    enum:
+    - pending
+    - completed
+    - failed
+    - refunded
+    type: string
+    x-enum-varnames:
+    - PaymentStatusPending
+    - PaymentStatusCompleted
+    - PaymentStatusFailed
+    - PaymentStatusRefunded
+  golang-ecomm_internal_models.PriceRange:
+    properties:
+      max:
+        type: number
+      min:
+        type: number
+    type: object
+  golang-ecomm_internal_models.PriceRangeFacet:
+    properties:
+      count:
+        type: integer
+      max:
+        type: number
+      min:
+        type: number
+      range:
+        type: string
+    type: object
+  golang-ecomm_internal_models.Product:
+    properties:
+      brand:
+        type: string
+      category:
+        type: string
+      createdAt:
+        type: string
+      createdBy:
+        type: string
+      description:
+        type: string
+      id:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      isActive:
+        type: boolean
+      name:
+        type: string
+      price:
+        type: number
+      sku:
+        type: string
+      stock:
+        minimum: 0
+        type: integer
+      tags:
+        items:
+          type: string
+        type: array
+      updatedAt:
+        type: string
+    required:
+    - brand
+    - category
+    - description
+    - name
+    - price
+    - sku
+    - stock
+    type: object
+  golang-ecomm_internal_models.ProductListResponse:
+    properties:
+      pagination:
+        $ref: '#/definitions/golang-ecomm_internal_models.PaginationResponse'
+      products:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.Product'
+        type: array
+    type: object
+  golang-ecomm_internal_models.ProductSearchResult:
+    properties:
+      brand:
+        type: string
+      category:
+        type: string
+      createdAt:
+        type: string
+      description:
+        type: string
+      highlights:
+        additionalProperties:
+          items:
+            type: string
+          type: array
+        type: object
+      id:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      isActive:
+        type: boolean
+      name:
+        type: string
+      popularity:
+        type: number
+      price:
+        type: number
+      rating:
+        type: number
+      reviewCount:
+        type: integer
+      score:
+        description: Search relevance score
+        type: number
+      sku:
+        type: string
+      stock:
+        type: integer
+      tags:
+        items:
+          type: string
+        type: array
+      updatedAt:
+        type: string
+    type: object
+  golang-ecomm_internal_models.RatingRange:
+    properties:
+      max:
+        type: number
+      min:
+        type: number
+    type: object
+  golang-ecomm_internal_models.RefreshTokenRequest:
+    properties:
+      refreshToken:
+        type: string
+    required:
+    - refreshToken
+    type: object
+  golang-ecomm_internal_models.ResetPasswordRequest:
+    properties:
+      newPassword:
+        minLength: 8
+        type: string
+      token:
+        type: string
+    required:
+    - newPassword
+    - token
+    type: object
+  golang-ecomm_internal_models.SearchAnalyticsRequest:
+    properties:
+      clickedId:
+        type: string
+      position:
+        type: integer
+      query:
+        type: string
+      results:
+        type: integer
+      sessionId:
+        type: string
+      timestamp:
+        type: string
+      userId:
+        type: string
+    type: object
+  golang-ecomm_internal_models.SearchFacets:
+    properties:
+      availability:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.FacetItem'
+        type: array
+      brands:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.FacetItem'
+        type: array
+      categories:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.FacetItem'
+        type: array
+      priceRanges:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.PriceRangeFacet'
+        type: array
+      ratings:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.FacetItem'
+        type: array
+    type: object
+  golang-ecomm_internal_models.SearchFiltersResponse:
+    properties:
+      availability:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.FacetItem'
+        type: array
+      brands:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.FacetItem'
+        type: array
+      categories:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.FacetItem'
+        type: array
+      priceRange:
+        $ref: '#/definitions/golang-ecomm_internal_models.PriceRange'
+      ratingRange:
+        $ref: '#/definitions/golang-ecomm_internal_models.RatingRange'
+    type: object
+  golang-ecomm_internal_models.SearchResponse:
+    properties:
+      facets:
+        $ref: '#/definitions/golang-ecomm_internal_models.SearchFacets'
+      hasNext:
+        type: boolean
+      hasPrev:
+        type: boolean
+      limit:
+        type: integer
+      page:
+        type: integer
+      products:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.ProductSearchResult'
+        type: array
+      suggestions:
+        items:
+          type: string
+        type: array
+      timeTaken:
+        description: in milliseconds
+        type: integer
+      total:
+        type: integer
+      totalPages:
+        type: integer
+    type: object
+  golang-ecomm_internal_models.ShippingAddress:
+    properties:
+      city:
+        type: string
+      country:
+        type: string
+      phone:
+        type: string
+      postalCode:
+        type: string
+      state:
+        type: string
+      street:
+        type: string
+    required:
+    - city
+    - country
+    - postalCode
+    - state
+    - street
+    type: object
+  golang-ecomm_internal_models.SuccessResponse:
+    properties:
+      data: {}
+      message:
+        type: string
+    type: object
+  golang-ecomm_internal_models.TrendingSearchItem:
+    properties:
+      count:
+        type: integer
+      query:
+        type: string
+      rank:
+        type: integer
+    type: object
+  golang-ecomm_internal_models.TrendingSearches:
+    properties:
+      period:
+        type: string
+      searches:
+        items:
+          $ref: '#/definitions/golang-ecomm_internal_models.TrendingSearchItem'
+        type: array
+      updatedAt:
+        type: string
+    type: object
+  golang-ecomm_internal_models.UpdateCartItemRequest:
+    properties:
+      quantity:
+        minimum: 1
+        type: integer
+    required:
+    - quantity
+    type: object
+  golang-ecomm_internal_models.UpdateOrderStatusRequest:
+    properties:
+      comment:
+        type: string
+      status:
+        $ref: '#/definitions/golang-ecomm_internal_models.OrderStatus'
+    required:
+    - status
+    type: object
+  golang-ecomm_internal_models.UpdateProductRequest:
+    properties:
+      brand:
+        type: string
+      category:
+        type: string
+      description:
+        type: string
+      images:
+        items:
+          type: string
+        type: array
+      isActive:
+        type: boolean
+      name:
+        type: string
+      price:
+        type: number
+      stock:
+        minimum: 0
+        type: integer
+      tags:
+        items:
+          type: string
+        type: array
+    type: object
+  golang-ecomm_internal_models.User:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      firstName:
+        type: string
+      id:
+        type: string
+      isActive:
+        type: boolean
+      isEmailVerified:
+        type: boolean
+      lastLogin:
+        type: string
+      lastName:
+        type: string
+      mfaEnabled:
+        type: boolean
+      phone:
+        type: string
+      role:
+        enum:
+        - user
+        - admin
+        type: string
+      updatedAt:
+        type: string
+    required:
+    - email
+    - firstName
+    - lastName
+    - role
+    type: object
+  golang-ecomm_internal_models.UserResponse:
+    properties:
+      createdAt:
+        type: string
+      email:
+        type: string
+      firstName:
+        type: string
+      id:
+        type: string
+      isActive:
+        type: boolean
+      isEmailVerified:
+        type: boolean
+      lastLogin:
+        type: string
+      lastName:
+        type: string
+      mfaEnabled:
+        type: boolean
+      phone:
+        type: string
+      role:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  golang-ecomm_internal_models.VerifyOTPRequest:
+    properties:
+      code:
+        type: string
+      email:
+        type: string
+      type:
+        allOf:
+        - $ref: '#/definitions/golang-ecomm_internal_models.OTPType'
+        enum:
+        - email_verification
+        - password_reset
+        - two_factor
+    required:
+    - code
+    - email
+    - type
+    type: object
+host: localhost:8090
+info:
+  contact:
+    email: support@swagger.io
+    name: API Support
+    url: http://www.swagger.io/support
+  description: A comprehensive e-commerce backend API with advanced features including
+    authentication, order management, search with Elasticsearch, and more.
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: Golang E-commerce API
+  version: "1.0"
+paths:
+  /admin/orders:
+    get:
+      consumes:
+      - application/json
+      description: Get a paginated list of all orders with optional filtering (Admin
+        access required)
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      - description: Filter by order status
+        enum:
+        - pending
+        - confirmed
+        - processing
+        - shipped
+        - delivered
+        - cancelled
+        in: query
+        name: status
+        type: string
+      - description: Filter by start date (YYYY-MM-DD)
+        in: query
+        name: startDate
+        type: string
+      - description: Filter by end date (YYYY-MM-DD)
+        in: query
+        name: endDate
+        type: string
+      - description: Sort by field
+        enum:
+        - created_at
+        - total
+        - status
+        in: query
+        name: sortBy
+        type: string
+      - description: Sort order
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sortOrder
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Orders retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.OrderListResponse'
+              type: object
+        "400":
+          description: Invalid query parameters
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "403":
+          description: Admin access required
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get all orders (Admin only)
+      tags:
+      - Orders
+  /admin/orders/{orderId}/status:
+    put:
+      consumes:
+      - application/json
+      description: Update the status of an order (Admin access required)
+      parameters:
+      - description: Order ID
+        in: path
+        name: orderId
+        required: true
+        type: string
+      - description: New status information
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.UpdateOrderStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Order status updated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.Order'
+              type: object
+        "400":
+          description: Invalid request body, order ID, or status transition
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "403":
+          description: Admin access required
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "404":
+          description: Order not found
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update order status (Admin only)
+      tags:
+      - Orders
+  /admin/search/index/init:
+    post:
+      consumes:
+      - application/json
+      description: Initialize or recreate the Elasticsearch search index (Admin access
+        required)
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search index initialized successfully
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "403":
+          description: Admin access required
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Initialize search index (Admin only)
+      tags:
+      - Search
+  /auth/forgot-password:
+    post:
+      consumes:
+      - application/json
+      description: Send password reset instructions to user's email
+      parameters:
+      - description: Email address for password reset
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.ForgotPasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Password reset instructions sent to your email
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Initiate password reset
+      tags:
+      - Authentication
+  /auth/login:
+    post:
+      consumes:
+      - application/json
+      description: Authenticate user with email and password
+      parameters:
+      - description: Login credentials
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.LoginRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Login successful
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.LoginResponse'
+              type: object
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Invalid credentials
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: User login
+      tags:
+      - Authentication
+  /auth/logout:
+    post:
+      consumes:
+      - application/json
+      description: Invalidate the current refresh token and log out the user
+      parameters:
+      - description: Refresh token to invalidate
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Logged out successfully
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: User logout
+      tags:
+      - Authentication
+  /auth/refresh:
+    post:
+      consumes:
+      - application/json
+      description: Get a new access token using a valid refresh token
+      parameters:
+      - description: Refresh token
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.RefreshTokenRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Token refreshed successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.LoginResponse'
+              type: object
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Invalid refresh token
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Refresh access token
+      tags:
+      - Authentication
+  /auth/register:
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account with email, password, and basic information
+      parameters:
+      - description: User registration details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.CreateUserRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: User created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.UserResponse'
+              type: object
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "409":
+          description: User already exists
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Register a new user
+      tags:
+      - Authentication
+  /auth/reset-password:
+    post:
+      consumes:
+      - application/json
+      description: Reset user password using the reset token from email
+      parameters:
+      - description: Reset token and new password
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.ResetPasswordRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Password reset successfully
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+        "400":
+          description: Invalid request body or token
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Reset user password
+      tags:
+      - Authentication
+  /auth/verify-email:
+    post:
+      consumes:
+      - application/json
+      description: Verify user's email address using OTP code
+      parameters:
+      - description: Email verification OTP
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.VerifyOTPRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Email verified successfully
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+        "400":
+          description: Invalid request body or OTP
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Verify email address
+      tags:
+      - Authentication
+  /cart:
+    delete:
+      consumes:
+      - application/json
+      description: Remove all items from the user's shopping cart
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Cart cleared successfully
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Clear all items from cart
+      tags:
+      - Cart
+    get:
+      consumes:
+      - application/json
+      description: Retrieve the authenticated user's shopping cart
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Cart retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.CartResponse'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get user's cart
+      tags:
+      - Cart
+  /cart/count:
+    get:
+      consumes:
+      - application/json
+      description: Get the total number of items in the user's cart
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Cart item count retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  type: object
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get cart item count
+      tags:
+      - Cart
+  /cart/items:
+    post:
+      consumes:
+      - application/json
+      description: Add a product to the authenticated user's shopping cart
+      parameters:
+      - description: Product details to add to cart
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.AddToCartRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Item added to cart successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.CartResponse'
+              type: object
+        "400":
+          description: Invalid request body or insufficient stock
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "404":
+          description: Product not found
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Add item to cart
+      tags:
+      - Cart
+  /cart/items/{productId}:
+    delete:
+      consumes:
+      - application/json
+      description: Remove a specific product from the user's cart
+      parameters:
+      - description: Product ID to remove
+        in: path
+        name: productId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Item removed from cart successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.CartResponse'
+              type: object
+        "400":
+          description: Invalid product ID
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Remove item from cart
+      tags:
+      - Cart
+    put:
+      consumes:
+      - application/json
+      description: Update the quantity of a specific item in the user's cart
+      parameters:
+      - description: Product ID to update
+        in: path
+        name: productId
+        required: true
+        type: string
+      - description: New quantity for the item
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.UpdateCartItemRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Cart item updated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.CartResponse'
+              type: object
+        "400":
+          description: Invalid request body, product ID, or insufficient stock
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "404":
+          description: Product not found
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update cart item quantity
+      tags:
+      - Cart
+  /orders:
+    get:
+      consumes:
+      - application/json
+      description: Get a paginated list of orders for the authenticated user with
+        optional filtering
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      - description: Filter by order status
+        enum:
+        - pending
+        - confirmed
+        - processing
+        - shipped
+        - delivered
+        - cancelled
+        in: query
+        name: status
+        type: string
+      - description: Filter by start date (YYYY-MM-DD)
+        in: query
+        name: startDate
+        type: string
+      - description: Filter by end date (YYYY-MM-DD)
+        in: query
+        name: endDate
+        type: string
+      - description: Sort by field
+        enum:
+        - created_at
+        - total
+        - status
+        in: query
+        name: sortBy
+        type: string
+      - description: Sort order
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sortOrder
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Orders retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.OrderListResponse'
+              type: object
+        "400":
+          description: Invalid query parameters
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get user's orders
+      tags:
+      - Orders
+    post:
+      consumes:
+      - application/json
+      description: Create a new order from the user's cart with shipping and payment
+        information
+      parameters:
+      - description: Order details including shipping and payment info
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.CreateOrderRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Order created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.Order'
+              type: object
+        "400":
+          description: Invalid request body, cart validation failed, or insufficient
+            stock
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create a new order
+      tags:
+      - Orders
+  /orders/{orderId}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a specific order by its ID (users can only access their
+        own orders, admins can access any order)
+      parameters:
+      - description: Order ID
+        in: path
+        name: orderId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Order retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.Order'
+              type: object
+        "400":
+          description: Invalid order ID
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "403":
+          description: Access denied
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "404":
+          description: Order not found
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get order by ID
+      tags:
+      - Orders
+  /orders/{orderId}/cancel:
+    post:
+      consumes:
+      - application/json
+      description: Cancel an order (users can cancel their own orders, admins can
+        cancel any order)
+      parameters:
+      - description: Order ID
+        in: path
+        name: orderId
+        required: true
+        type: string
+      - description: Cancellation reason
+        in: body
+        name: request
+        required: true
+        schema:
+          properties:
+            reason:
+              type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Order cancelled successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.Order'
+              type: object
+        "400":
+          description: Invalid request body, order ID, or order cannot be cancelled
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "403":
+          description: Access denied
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "404":
+          description: Order not found
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Cancel an order
+      tags:
+      - Orders
+  /orders/{orderId}/payment:
+    post:
+      consumes:
+      - application/json
+      description: Process payment transaction result for an order
+      parameters:
+      - description: Order ID
+        in: path
+        name: orderId
+        required: true
+        type: string
+      - description: Payment transaction details
+        in: body
+        name: request
+        required: true
+        schema:
+          properties:
+            success:
+              type: boolean
+            transactionId:
+              type: string
+          type: object
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Payment processed successfully
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+        "400":
+          description: Invalid request body or order ID
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Process payment for an order
+      tags:
+      - Orders
+  /orders/number/{orderNumber}:
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a specific order by its order number (users can only access
+        their own orders, admins can access any order)
+      parameters:
+      - description: Order Number
+        in: path
+        name: orderNumber
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Order retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.Order'
+              type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "403":
+          description: Access denied
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "404":
+          description: Order not found
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get order by order number
+      tags:
+      - Orders
+  /products:
+    get:
+      consumes:
+      - application/json
+      description: Get a paginated list of products with optional filtering by category,
+        price range, etc.
+      parameters:
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 10
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      - description: Filter by category
+        in: query
+        name: category
+        type: string
+      - description: Minimum price filter
+        in: query
+        name: minPrice
+        type: number
+      - description: Maximum price filter
+        in: query
+        name: maxPrice
+        type: number
+      - description: Sort by field
+        enum:
+        - name
+        - price
+        - created_at
+        - rating
+        in: query
+        name: sortBy
+        type: string
+      - description: Sort order
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sortOrder
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Products retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.ProductListResponse'
+              type: object
+        "400":
+          description: Invalid query parameters
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: List products with filtering and pagination
+      tags:
+      - Products
+    post:
+      consumes:
+      - application/json
+      description: Create a new product (Admin only)
+      parameters:
+      - description: Product details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.CreateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Product created successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.Product'
+              type: object
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "403":
+          description: Admin access required
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create a new product
+      tags:
+      - Products
+  /products/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: Delete an existing product (Admin only)
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Product deleted successfully
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+        "400":
+          description: Invalid product ID
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "403":
+          description: Admin access required
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "404":
+          description: Product not found
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Delete product
+      tags:
+      - Products
+    get:
+      consumes:
+      - application/json
+      description: Retrieve a specific product by its ID
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Product retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.Product'
+              type: object
+        "400":
+          description: Invalid product ID
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "404":
+          description: Product not found
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Get product by ID
+      tags:
+      - Products
+    put:
+      consumes:
+      - application/json
+      description: Update an existing product (Admin only)
+      parameters:
+      - description: Product ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Updated product details
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.UpdateProductRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Product updated successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.Product'
+              type: object
+        "400":
+          description: Invalid request body or product ID
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "403":
+          description: Admin access required
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "404":
+          description: Product not found
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "422":
+          description: Validation failed
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update product
+      tags:
+      - Products
+  /search/autocomplete:
+    get:
+      consumes:
+      - application/json
+      description: Get autocomplete suggestions for search queries
+      parameters:
+      - description: Search query prefix
+        in: query
+        name: q
+        required: true
+        type: string
+      - default: 10
+        description: Maximum number of suggestions
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Autocomplete suggestions retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.AutocompleteResponse'
+              type: object
+        "400":
+          description: Invalid query parameters
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Get search autocomplete suggestions
+      tags:
+      - Search
+  /search/filters:
+    get:
+      consumes:
+      - application/json
+      description: Get available filter options for search including categories, brands,
+        price ranges, and availability
+      parameters:
+      - description: Search query to get relevant filters
+        in: query
+        name: q
+        type: string
+      - description: Category to get specific filters
+        in: query
+        name: category
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search filters retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.SearchFiltersResponse'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Get available search filters
+      tags:
+      - Search
+  /search/products:
+    get:
+      consumes:
+      - application/json
+      description: Perform advanced product search with Elasticsearch or fallback
+        to MongoDB
+      parameters:
+      - description: Search query
+        in: query
+        name: q
+        type: string
+      - description: Filter by categories (comma-separated)
+        in: query
+        name: categories
+        type: string
+      - description: Filter by brands (comma-separated)
+        in: query
+        name: brands
+        type: string
+      - description: Minimum price filter
+        in: query
+        name: minPrice
+        type: number
+      - description: Maximum price filter
+        in: query
+        name: maxPrice
+        type: number
+      - description: Minimum rating filter
+        in: query
+        name: minRating
+        type: number
+      - description: Filter by stock availability
+        in: query
+        name: inStock
+        type: boolean
+      - description: Sort by field
+        enum:
+        - relevance
+        - price
+        - name
+        - created_at
+        - rating
+        - popularity
+        in: query
+        name: sortBy
+        type: string
+      - description: Sort order
+        enum:
+        - asc
+        - desc
+        in: query
+        name: sortOrder
+        type: string
+      - default: 1
+        description: Page number
+        in: query
+        name: page
+        type: integer
+      - default: 20
+        description: Items per page
+        in: query
+        name: limit
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search completed successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.SearchResponse'
+              type: object
+        "400":
+          description: Invalid query parameters
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Advanced product search
+      tags:
+      - Search
+  /search/track:
+    post:
+      consumes:
+      - application/json
+      description: Track search query and user interaction for analytics
+      parameters:
+      - description: Search analytics data
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/golang-ecomm_internal_models.SearchAnalyticsRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Search tracked successfully
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+        "400":
+          description: Invalid request body
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Track search analytics
+      tags:
+      - Search
+  /search/trending:
+    get:
+      consumes:
+      - application/json
+      description: Get trending search queries by time period
+      parameters:
+      - default: day
+        description: Time period for trending searches
+        enum:
+        - day
+        - week
+        - month
+        in: query
+        name: period
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: Trending searches retrieved successfully
+          schema:
+            allOf:
+            - $ref: '#/definitions/golang-ecomm_internal_models.SuccessResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/golang-ecomm_internal_models.TrendingSearches'
+              type: object
+        "500":
+          description: Internal server error
+          schema:
+            $ref: '#/definitions/golang-ecomm_internal_models.ErrorResponse'
+      summary: Get trending searches
+      tags:
+      - Search
+schemes:
+- http
+- https
+securityDefinitions:
+  BearerAuth:
+    description: Type "Bearer" followed by a space and JWT token.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

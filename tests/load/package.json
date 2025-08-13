@@ -1,0 +1,22 @@
+{
+  "name": "golang-ecomm-load-tests",
+  "version": "1.0.0",
+  "description": "Load and performance tests for golang-ecomm API",
+  "main": "index.js",
+  "scripts": {
+    "test:load": "k6 run --out csv=results/load-test-results.csv scripts/load-test.js",
+    "test:stress": "k6 run --out csv=results/stress-test-results.csv scripts/stress-test.js",
+    "test:auth": "k6 run --out csv=results/auth-test-results.csv scripts/auth-test.js",
+    "test:products": "k6 run --out csv=results/products-test-results.csv scripts/products-test.js",
+    "test:users": "k6 run --out csv=results/users-test-results.csv scripts/users-test.js",
+    "test:mfa": "k6 run --out csv=results/mfa-test-results.csv scripts/mfa-test.js",
+    "test:all": "npm run test:auth && npm run test:products && npm run test:users && npm run test:mfa",
+    "setup": "mkdir -p results && mkdir -p scripts && mkdir -p utils && mkdir -p data"
+  },
+  "keywords": ["k6", "load-testing", "performance", "api", "golang"],
+  "author": "E-commerce Team",
+  "license": "MIT",
+  "dependencies": {
+    "k6": "^0.46.0"
+  }
+}

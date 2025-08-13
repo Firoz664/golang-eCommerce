@@ -1,0 +1,53 @@
+run:
+  timeout: 5m
+  issues-exit-code: 1
+  tests: true
+
+linters-settings:
+  errcheck:
+    check-type-assertions: true
+    check-blank: true
+  
+  gocyclo:
+    min-complexity: 15
+  
+  goimports:
+    local-prefixes: golang-ecomm
+  
+  gosec:
+    confidence: medium
+    severity: medium
+  
+  govet:
+    enable-all: true
+  
+  misspell:
+    locale: US
+
+linters:
+  disable-all: true
+  enable:
+    - errcheck
+    - gosimple
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - typecheck
+    - goimports
+    - misspell
+    - gosec
+    - gocyclo
+    - unconvert
+    - dupl
+    - goconst
+    - gofmt
+
+issues:
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - gosec
+    - path: internal/utils/logger.go
+      linters:
+        - errcheck
